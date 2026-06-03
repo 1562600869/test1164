@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陶艺培训班 - 学员与作品管理</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🏺 陶艺培训班管理系统</h1>
+        <nav>
+            <button class="nav-btn active" data-tab="public">公开展示</button>
+            <button class="nav-btn" data-tab="students">学员档案</button>
+            <button class="nav-btn" data-tab="artworks">作品记录</button>
+            <button class="nav-btn" data-tab="scores">老师评分</button>
+            <button class="nav-btn" data-tab="stats">数据统计</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="public" class="tab-content active">
+            <h2>✨ 优秀作品展示</h2>
+            <p class="subtitle">已参展且综合评分4分以上的作品</p>
+            <div id="public-list" class="artwork-grid"></div>
+        </section>
+
+        <section id="students" class="tab-content">
+            <h2>👥 学员档案</h2>
+            <div class="form-container">
+                <h3>新增学员</h3>
+                <form id="student-form">
+                    <div class="form-row">
+                        <label>昵称：<input type="text" name="nickname" required></label>
+                        <label>手机：<input type="tel" name="phone" required></label>
+                    </div>
+                    <div class="form-row">
+                        <label>学习阶段：
+                            <select name="study_stage" required>
+                                <option value="">请选择</option>
+                                <option value="体验">体验</option>
+                                <option value="初级">初级</option>
+                                <option value="中级">中级</option>
+                                <option value="高级">高级</option>
+                            </select>
+                        </label>
+                        <label>入学日期：<input type="date" name="enroll_date" required></label>
+                        <label>状态：
+                            <select name="status" required>
+                                <option value="在籍">在籍</option>
+                                <option value="休学">休学</option>
+                                <option value="结业">结业</option>
+                            </select>
+                        </label>
+                    </div>
+                    <button type="submit">添加学员</button>
+                </form>
+            </div>
+            <div class="list-container">
+                <h3>学员列表</h3>
+                <table id="students-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>昵称</th>
+                            <th>手机</th>
+                            <th>学习阶段</th>
+                            <th>入学日期</th>
+                            <th>状态</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="artworks" class="tab-content">
+            <h2>🎨 作品记录</h2>
+            <div class="form-container">
+                <h3>新增作品</h3>
+                <form id="artwork-form">
+                    <div class="form-row">
+                        <label>学员：
+                            <select name="student_id" id="artwork-student" required>
+                                <option value="">请选择学员</option>
+                            </select>
+                        </label>
+                        <label>作品名：<input type="text" name="title" required></label>
+                    </div>
+                    <div class="form-row">
+                        <label>制作工艺：
+                            <select name="craft" required>
+                                <option value="">请选择</option>
+                                <option value="拉坯">拉坯</option>
+                                <option value="手捏">手捏</option>
+                                <option value="泥板">泥板</option>
+                                <option value="注浆">注浆</option>
+                            </select>
+                        </label>
+                        <label>完成日期：<input type="date" name="finish_date" required></label>
+                        <label>图片URL：<input type="url" name="image_url" placeholder="可选"></label>
+                    </div>
+                    <div class="form-row">
+                        <label><input type="checkbox" name="is_exhibited"> 是否参展</label>
+                    </div>
+                    <button type="submit">添加作品</button>
+                </form>
+            </div>
+            <div class="list-container">
+                <h3>作品列表</h3>
+                <div id="artworks-list" class="artwork-grid"></div>
+            </div>
+        </section>
+
+        <section id="scores" class="tab-content">
+            <h2>⭐ 老师评分</h2>
+            <div class="form-container">
+                <h3>作品评分</h3>
+                <p class="tip">老师Token: <code>pottery_teacher_2024</code></p>
+                <form id="score-form">
+                    <div class="form-row">
+                        <label>老师Token：<input type="text" name="teacher_token" required></label>
+                        <label>作品：
+                            <select name="artwork_id" id="score-artwork" required>
+                                <option value="">请选择作品</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="form-row">
+                        <label>造型 (1-5)：<input type="number" name="shape" min="1" max="5" required></label>
+                        <label>色彩 (1-5)：<input type="number" name="color" min="1" max="5" required></label>
+                        <label>工艺 (1-5)：<input type="number" name="craftsmanship" min="1" max="5" required></label>
+                    </div>
+                    <button type="submit">提交评分</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="stats" class="tab-content">
+            <h2>📊 数据统计</h2>
+            <div class="stats-container">
+                <div class="stats-card">
+                    <h3>学员作品统计</h3>
+                    <div class="form-row">
+                        <label>选择学员：
+                            <select id="stats-student">
+                                <option value="">请选择学员</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div id="student-stats" class="stats-result"></div>
+                </div>
+                <div class="stats-card">
+                    <h3>本月各工艺作品数量</h3>
+                    <div id="monthly-stats" class="stats-result"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
